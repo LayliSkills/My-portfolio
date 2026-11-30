@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme palette (RGB channels). Dark is the default; .light on <html> swaps it. */
+:root {
+  color-scheme: dark;
+  --c-fg: 255 255 255;
+  --c-ink: 7 9 8;
+  --c-ink-900: 11 15 13;
+  --c-ink-800: 18 24 21;
+  --c-ink-700: 26 34 30;
+  --c-jade: 47 191 127;
+  --c-jade-soft: 142 230 184;
+  --c-jade-deep: 15 74 49;
+  --c-n200: 229 229 229;
+  --c-n300: 212 212 212;
+  --c-n400: 163 163 163;
+  --c-n500: 115 115 115;
+  --c-n600: 82 82 82;
+  --grid-line: rgba(255, 255, 255, .03);
+}
+
+:root.light {
+  color-scheme: light;
+  --c-fg: 12 20 16;
+  --c-ink: 247 249 247;
+  --c-ink-900: 238 243 240;
+  --c-ink-800: 255 255 255;
+  --c-ink-700: 228 235 231;
+  --c-jade: 26 158 101;
+  --c-jade-soft: 13 122 76;
+  --c-jade-deep: 190 236 211;
+  --c-n200: 38 38 38;
+  --c-n300: 64 64 64;
+  --c-n400: 82 82 82;
+  --c-n500: 115 115 115;
+  --c-n600: 163 163 163;
+  --grid-line: rgba(0, 0, 0, .05);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ink font-sans text-neutral-300 antialiased; transition: background-color .3s, color .3s; }
+  ::selection { @apply bg-jade/30 text-white; }
+  :focus-visible { @apply outline-none ring-2 ring-jade ring-offset-2 ring-offset-ink; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply flex items-center gap-3 text-sm font-medium text-neutral-400; }
+  .eyebrow::before { content: ""; @apply block h-px w-10 bg-neutral-500; }
+  .h-section { @apply font-display text-4xl font-semibold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl; }
+  .btn-light { @apply inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-jade-soft; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-jade hover:text-jade-soft; }
+  .card { @apply rounded-2xl border border-white/[0.06] bg-ink-800/80; }
+}
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
